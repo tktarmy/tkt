@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>TKT |Turkish Armed Forces</title>
+    <style>
+        /* Arka Plan ve Genel Ayarlar */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://media.istockphoto.com/id/472330089/tr/vekt%C3%B6r/red-flag-of-turkey-with-white-symbol.jpg?s=612x612&w=0&k=20&c=1URrZ51FAoNb5O-vULrE6YeGZ3mJP3ck9T7Nrxeh58M=');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            color: #fff;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Yan Menü (Sidebar) */
+        .sidebar {
+            width: 250px;
+            background: rgba(20, 20, 20, 0.9);
+            border-right: 2px solid #cc0000;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.5);
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            color: #cc0000;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            color: #bbb;
+            padding: 15px 25px;
+            text-align: left;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .menu-btn:hover, .menu-btn.active {
+            background: rgba(204, 0, 0, 0.1);
+            color: #fff;
+            border-left: 4px solid #cc0000;
+        }
+
+        /* Ana İçerik Alanı */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Kart Stilleri */
+        .glass-card {
+            background: rgba(30, 30, 30, 0.85);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        h3 { color: #cc0000; border-bottom: 1px solid #444; padding-bottom: 10px; margin-top: 0; }
+
+        /* Kara Liste Özel */
+        .search-bar {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #cc0000;
+            color: #fff;
+            border-radius: 6px;
+        }
+
+        .bl-list { list-style: none; padding: 0; }
+        .bl-item {
+            padding: 10px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .code-tag { color: #cc0000; font-weight: bold; }
+
+        /* Holderlar */
+        .holder-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+        .holder-item {
+            background: rgba(204, 0, 0, 0.1);
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #cc0000;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        /* İstatistikler (Yeni Eklendi) */
+        .stat-grid { display: flex; gap: 20px; margin-top: 20px; }
+        .stat-box { flex: 1; text-align: center; background: #222; padding: 15px; border-radius: 8px; border-bottom: 3px solid #cc0000; }
+        .stat-box span { display: block; font-size: 1.5rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>TKT PANEL</h2>
+        <button class="menu-btn active" onclick="openTab(event, 'home')">Ana Sayfa</button>
+        <button class="menu-btn" onclick="openTab(event, 'blacklist')">Kara Liste</button>
+        <button class="menu-btn" onclick="openTab(event, 'holders')">Holder Listesi</button>
+        <button class="menu-btn" onclick="openTab(event, 'rules')">Karaliste Kodları</button>
+    </div>
+
+    <div class="main-content">
+
+        <div id="home" class="tab-content active">
+            <div class="glass-card">
+                <h3>Biz Kimiz?</h3>
+                <p>Biz Askeri Roleplay Oyunu TKT'yiz, hedefimiz neredeyse bütün askeri kamp kitlesinin bizi oynaması.</p>
+                
+                <div class="stat-grid">
+                    <div class="stat-box"><span>18</span>Kara Liste Kaydı</div>
+                    <div class="stat-box"><span>3</span>Aktif Holder</div>
+                    <div class="stat-box"><span>Açık</span>Oyun Durumu</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="blacklist" class="tab-content">
+            <div class="glass-card">
+                <h3>Merkezi Kara Liste</h3>
+                <input type="text" id="blSearch" class="search-bar" onkeyup="searchBL()" placeholder="İsim veya ID sorgula...">
+                <ul class="bl-list" id="blList">
+                    <li class="bl-item"><span>muhsinalperen19</span> <span class="code-tag">(2)</span></li>
+                    <li class="bl-item"><span>cinar09821</span> <span class="code-tag">(6, 9)</span></li>
+                    <li class="bl-item"><span>radioactivechiclet</span> <span class="code-tag">(1, 5, 9)</span></li>
+                    <li class="bl-item"><span>xsstolgs</span> <span class="code-tag">-</span></li>
+                    <li class="bl-item"><span>PROPANDA00205</span> <span class="code-tag">(3, 9)</span></li>
+                    <li class="bl-item"><span>566288036619354127</span> <span class="code-tag">(1)</span></li>
+                    <li class="bl-item"><span>Mr_Kamil0 (1223002009460932618)</span> <span class="code-tag">(1, 6)</span></li>
+                    <li class="bl-item"><span>1483785840789426307</span> <span class="code-tag">(9)</span></li>
+                    <li class="bl-item"><span>berlingo11</span> <span class="code-tag">(3)</span></li>
+                    <li class="bl-item"><span>Fear</span> <span class="code-tag">(2, 9)</span></li>
+                    <li class="bl-item"><span>gufyipy</span> <span class="code-tag">(2, 9)</span></li>
+                    <li class="bl-item"><span>cakirbey0850</span> <span class="code-tag">(1)</span></li>
+                    <li class="bl-item"><span>CatelTruvh</span> <span class="code-tag">(3)</span></li>
+                    <li class="bl-item"><span>West (1371225428194496623)</span> <span class="code-tag">(9)</span></li>
+                    <li class="bl-item"><span>1067897228976455680</span> <span class="code-tag">-</span></li>
+                    <li class="bl-item"><span>1260319059019300986</span> <span class="code-tag">(1)</span></li>
+                    <li class="bl-item" style="color:#ffa500"><span>[GRUP] | THO | Türk Harp Okulu</span> <span class="code-tag">(1, 2)</span></li>
+                    <li class="bl-item" style="color:#ffa500"><span>[GRUP] | AAT | Ankara Askeri Kuvvetleri</span> <span class="code-tag">(9)</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="holders" class="tab-content">
+            <div class="glass-card">
+                <h3>Holder Listesi</h3>
+                <div class="holder-grid">
+                    <div class="holder-item">r3cksyn</div>
+                    <div class="holder-item">struzhen</div>
+                    <div class="holder-item">hz_emo</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="rules" class="tab-content">
+            <div class="glass-card">
+                <h3>Kara Liste Kodları</h3>
+                <ul class="bl-list">
+                    <li class="bl-item"><span>(1) Reklam / Adam Çekmek</span></li>
+                    <li class="bl-item"><span>(2) Küfür / Değerlere Hakaret</span></li>
+                    <li class="bl-item"><span>(3) Abuse / Admin Abuse</span></li>
+                    <li class="bl-item"><span>(4) Dolandırıcılık</span></li>
+                    <li class="bl-item"><span>(5) İsyan Çıkartmaya Teşvik</span></li>
+                    <li class="bl-item"><span>(6) Başka Kamplarda Yetkili Olmak</span></li>
+                    <li class="bl-item"><span>(7) Oyun İçi Sahtekarlık</span></li>
+                    <li class="bl-item"><span>(8) Yetkilileri Gereksiz Rahatsız Etme</span></li>
+                    <li class="bl-item"><span>(9) Diğer Sebepler</span></li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Kategori Değiştirme Fonksiyonu
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("menu-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // Kara Liste Arama Fonksiyonu
+        function searchBL() {
+            var input, filter, ul, li, span, i, txtValue;
+            input = document.getElementById("blSearch");
+            filter = input.value.toUpperCase();
+            ul = document.getElementById("blList");
+            li = ul.getElementsByTagName("li");
+            for (i = 0; i < li.length; i++) {
+                span = li[i].getElementsByTagName("span")[0];
+                txtValue = span.textContent || span.innerText;
+                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                    li[i].style.display = "";
+                } else {
+                    li[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
